@@ -1,6 +1,6 @@
 ---
 name: nh-find-ai-slop
-description: Review a diff or module for removable code, handrolled implementations of existing APIs, checks and error paths nothing requires, unexplained constants, and comments that repeat or contradict the code. Use for an AI-slop or simplification pass, including working code that departs from language or project idioms.
+description: Find AI slop in a diff, pull request, or module, meaning code that works but should not exist in this form. Looks for handrolled versions of what the standard library, a dependency, or the project already provides (crypto, parsers, encoders, helpers), validation and error paths nothing requires, needless wrappers and copies, unexplained constants, and comments that restate, pad, or contradict the code. Use when asked to check for AI slop, simplify or clean up AI-generated code, audit code comments, or as a pass before reviewing a large AI-written change. Does not look for bugs. Use nh-review-code-changes for that.
 ---
 
 # Find AI slop
