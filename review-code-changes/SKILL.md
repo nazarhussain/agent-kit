@@ -38,6 +38,20 @@ Look for these in every review. Report one when you have traced it to a reachabl
 - Missing error handling, or errors that expose sensitive detail
 - Missing audit or security logging
 
+## Independent passes for larger changes
+
+Use independent reviewers when the change is large (roughly 300 changed lines or more), crosses a trust boundary or hot path, or the user asks for it. Review smaller changes in a single pass.
+
+Run three reviewers in parallel, each with one group of checks:
+
+1. Correctness, tests, and performance
+2. Security, red flags, and changed dependencies or scripts
+3. Approach, architecture, and maintainability
+
+Give each reviewer the diff, the reviewed head commit, the list of changed files, the intended behavior, the checks in its group, and the reporting requirements below. Tell it which groups belong to the other reviewers. Leave out your own suspicions so each reviewer reads the change fresh.
+
+Treat what comes back as leads. Confirm the triggering condition of each one yourself before reporting it, and drop those you cannot confirm. Merge duplicates. When two reviewers reach the same defect independently, say so in the finding. Without a way to start parallel reviewers, make the same three passes one after another.
+
 ## Report findings
 
 Lead with findings ordered by impact and likelihood. Label each as must fix, should fix, or nit. For each defect, give a file and line, the triggering condition, expected and actual behavior, and supporting evidence. Anchor PR regressions to the changed line that introduces or exposes them, even when the consequence occurs in an unchanged consumer. Distinguish pre-existing issues and unresolved questions from findings about the change.
