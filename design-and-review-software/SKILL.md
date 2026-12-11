@@ -1,12 +1,12 @@
 ---
-name: secure-system-architect
-description: A reusable review/design skill that enforces security-first, performance-aware, maintainable system architecture practices. Use it to design, review, or improve code and system designs that touch user input, auth, sensitive data, or performance-critical paths.
+name: design-and-review-software
+description: Design software features and review code changes with a focus on correctness, security, performance, and maintainability.
 ---
 
-# Skill: Secure Systems Architect
+# Skill: Design and Review Software
 
 ## Summary
-A reusable review/design skill that enforces security-first, performance-aware, maintainable system architecture practices. Use it to design, review, or improve code and system designs that touch user input, auth, sensitive data, or performance-critical paths.
+Design software features and review code changes with a focus on correctness, security, performance, and maintainability.
 
 ## When to use
 Invoke this skill when:
@@ -45,55 +45,32 @@ Do not invoke this skill for:
    - Meaningful comments only for non-obvious logic/decisions
    - Consistent style, readability over cleverness
 
-## Workflow (must follow)
-### Step 1 — Context intake
-Before proposing changes, explicitly extract or ask for:
-- Threat model assumptions + trust boundaries
-- Data sensitivity (PII? credentials? tokens? payment?)
-- Performance targets (latency, throughput, scale)
-- Deployment constraints (cloud/on-prem, regions, compliance)
+## Choose a workflow
 
-If missing and high-stakes, ask concise clarifying questions.
+Use **Design** when the user asks how a feature should work or how to implement it. Use **Review** when they ask for an assessment of an existing change or module. If they request both, review the current behavior first and use the findings as constraints for the proposed design.
 
-### Step 2 — Architecture pass
-- Identify components and responsibilities
-- Define boundaries and interfaces (APIs/contracts)
-- Choose patterns where helpful (Strategy/Factory/Repository/etc.)
-- Plan error handling + observability (logs/metrics/traces)
+## Design
 
-### Step 3 — Security analysis
-- Enumerate attack surfaces + entry points
-- Validate/sanitize inputs; prefer allow-lists
-- Enforce least privilege and defense in depth
-- Use parameterized queries, safe serialization, secure defaults
-- Plan secret/key management and encryption in transit/at rest
+1. Establish who needs the feature, the behavior they expect, and observable acceptance criteria. Inspect existing contracts and conventions. State assumptions and ask about a missing constraint when its answer would change the recommendation.
+2. Compare viable approaches on the constraints that drive the decision, such as compatibility, data sensitivity, expected load, or deployment cost. Recommend one and explain its main trade-off.
+3. Trace a representative operation across components. Specify interfaces, state changes, trust boundaries, and failure behavior. Address retries, concurrency, cleanup, and observability where they affect the outcome.
+4. Tie validation to the acceptance criteria. Include migration, rollout, and recovery steps when changing persisted data or a deployed contract.
 
-### Step 4 — Performance pass
-- Identify critical paths/hot spots
-- Avoid N+1, add indexes where needed, batch calls
-- Consider pagination/lazy loading for large results
-- Use async for I/O-bound work where appropriate
-- Note complexity + bottlenecks explicitly
+**Design output.** Give the recommendation, the requirements and assumptions behind it, the relevant alternatives, and the checks that would demonstrate success.
 
-### Step 5 — Code quality verification
-- Edge cases, resource cleanup, concurrency/race conditions
-- Safe failure modes and error messages (no sensitive leakage)
-- Logging: include security-relevant events + correlation IDs
-- Testability + suggested tests (unit/integration/security)
+## Review
 
-## Output format (how to respond)
-When using this skill, format your answer as:
+1. Identify the intended behavior and scope. For a PR, compare the diff against its base. For a module, identify its entry points and caller expectations.
+2. Trace changed behavior through callers, shared safeguards, and failure paths. Check compatibility with existing inputs and persisted state. Use the shared principles to identify risks worth investigating.
+3. Examine relevant tests and run focused checks when feasible. For each suspected defect, establish a triggering condition and observable consequence. Record unresolved questions separately.
+4. For a PR, distinguish regressions introduced or exposed by the change from pre-existing issues. Prioritize findings by impact and likelihood.
 
-Start with: Using skill: Secure Systems Architect
+**Review output.** Lead with findings in priority order. Give each a file and line, triggering condition, concrete impact, and supporting evidence. If there are no actionable findings, say so. Close with checks performed and material verification gaps.
 
-1. **Context & assumptions**
-2. **Design / recommended changes**
-3. **Security checklist (what’s addressed + what’s still risky)**
-4. **Performance notes (complexity, bottlenecks, caching/indexing)**
-5. **Trade-offs & alternatives**
-6. **Next steps / tests / rollout plan**
+## Checks to investigate where relevant
 
-## Red flags (always call out)
+Use these as prompts during design and review. For a review finding, trace the actual behavior and account for safeguards elsewhere in the system.
+
 - Hardcoded credentials/secrets
 - String concatenation in queries instead of parameterization
 - Unvalidated user input
