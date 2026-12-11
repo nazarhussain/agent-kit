@@ -1,5 +1,5 @@
 ---
-name: review-code-changes
+name: nh-review-code-changes
 description: Review an implementation, pull request, diff, or existing module for correctness, regressions, and maintainability. Use for ordinary logic changes as well as changes involving APIs, sensitive data, trust boundaries, and hot paths.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: data-oriented-design
+name: nh-data-oriented-design
 description: Apply Data-Oriented Design (DOD) when auditing or optimizing existing code, reviewing performance-sensitive changes, or planning and implementing new features with significant data representation, access, memory, or throughput concerns. Examine real data and transformations, select layouts and algorithms using evidence, and verify correctness and performance. Use for cache locality, allocations, AoS vs SoA, hot/cold data, handles, batching, streaming, and memory footprint; do not invoke for unrelated trivial edits.
 metadata:
   version: "1.0.0"
