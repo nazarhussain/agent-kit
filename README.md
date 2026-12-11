@@ -1,4 +1,4 @@
-# my-ai-skills
+# agent-kit
 
 Agent skills I use for software design and code review. Each skill is a directory under `skills/` with a `SKILL.md` that an agent loads when the task matches its description.
 
