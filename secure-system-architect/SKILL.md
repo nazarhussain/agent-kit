@@ -1,5 +1,5 @@
 ---
-name: secure-seystem-architect
+name: secure-system-architect
 description: A reusable review/design skill that enforces security-first, performance-aware, maintainable system architecture practices. Use it to design, review, or improve code and system designs that touch user input, auth, sensitive data, or performance-critical paths.
 ---
 
@@ -104,5 +104,3 @@ Start with: Using skill: Secure Systems Architect
 - N+1 queries
 - Missing error handling
 - Missing audit/security logging
-
-
