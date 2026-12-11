@@ -1,12 +1,12 @@
 ---
 name: design-and-review-software
-description: Design software features and review code changes with a focus on correctness, security, performance, and maintainability.
+description: Design software features and review code changes with a focus on correctness, security, performance, and maintainability. Use when designing or reviewing code and system designs that touch user input, auth, sensitive data, component boundaries, or performance-critical paths; do not invoke for cosmetic UI changes, docs or copy edits, or trivial renames.
 ---
 
 # Skill: Design and Review Software
 
 ## Summary
-Design software features and review code changes with a focus on correctness, security, performance, and maintainability.
+Design software features and review code changes that touch user input, auth, sensitive data, component boundaries, or performance-critical paths, with a focus on correctness, security, performance, and maintainability.
 
 ## When to use
 Invoke this skill when:
@@ -22,9 +22,9 @@ Do not invoke this skill for:
 - Simple copy edits, docs formatting, or trivial renames
 - Tasks that are explicitly non-technical and not system-related
 
-## Operating Principles (non-negotiable)
+## Operating Principles
 1. **Security First**
-   Identify and eliminate:
+   Look for and address:
    - Injection (SQL/NoSQL/command/LDAP), SSRF
    - Auth/session flaws, IDOR, broken access control
    - Misconfigurations, sensitive data exposure
@@ -51,7 +51,7 @@ Use **Design** when the user asks how a feature should work or how to implement 
 
 ## Design
 
-1. Establish who needs the feature, the behavior they expect, and observable acceptance criteria. Inspect existing contracts and conventions. State assumptions and ask about a missing constraint when its answer would change the recommendation.
+1. Establish who needs the feature, the behavior they expect, and observable acceptance criteria. Inspect existing contracts and conventions. Record the trust boundaries, the sensitivity of the data involved, and any latency, throughput, or scale targets. State assumptions and ask about a missing constraint when its answer would change the recommendation.
 2. Compare viable approaches on the constraints that drive the decision, such as compatibility, data sensitivity, expected load, or deployment cost. Recommend one and explain its main trade-off.
 3. Trace a representative operation across components. Specify interfaces, state changes, trust boundaries, and failure behavior. Address retries, concurrency, cleanup, and observability where they affect the outcome.
 4. Tie validation to the acceptance criteria. Include migration, rollout, and recovery steps when changing persisted data or a deployed contract.
@@ -61,7 +61,7 @@ Use **Design** when the user asks how a feature should work or how to implement 
 ## Review
 
 1. Identify the intended behavior and scope. For a PR, compare the diff against its base. For a module, identify its entry points and caller expectations.
-2. Trace changed behavior through callers, shared safeguards, and failure paths. Check compatibility with existing inputs and persisted state. Use the shared principles to identify risks worth investigating.
+2. Trace changed behavior through callers, shared safeguards, and failure paths. Check compatibility with existing inputs and persisted state. Where the change crosses a trust boundary, follow untrusted input to where it is used and check validation, authorization, and secret handling on that path. Where it sits on a hot path, check query counts, batching, pagination, and complexity against the expected load.
 3. Examine relevant tests and run focused checks when feasible. For each suspected defect, establish a triggering condition and observable consequence. Record unresolved questions separately.
 4. For a PR, distinguish regressions introduced or exposed by the change from pre-existing issues. Prioritize findings by impact and likelihood.
 
