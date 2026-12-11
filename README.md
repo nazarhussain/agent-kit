@@ -16,13 +16,13 @@ Agent skills I use for software design and code review. Each skill is a director
 Install all skills with the [skills CLI](https://github.com/vercel-labs/skills):
 
 ```sh
-npx skills add nazarhussain/my-ai-skills
+npx skills add nazarhussain/agent-kit
 ```
 
 Install one skill:
 
 ```sh
-npx skills add nazarhussain/my-ai-skills --skill nh-find-ai-slop
+npx skills add nazarhussain/agent-kit --skill nh-find-ai-slop
 ```
 
 To install by hand, copy a skill directory into your agent's skills folder, for example `~/.claude/skills/`.
