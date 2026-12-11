@@ -1,5 +1,5 @@
 ---
-name: design-software
+name: nh-design-software
 description: Design a software feature or solution, compare implementation approaches, or critique an architecture proposal before implementation. Use for decisions about behavior, APIs, component boundaries, data, security, and performance.
 ---
 
