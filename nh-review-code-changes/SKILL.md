@@ -11,6 +11,16 @@ Identify the intended behavior from the request, contract, or specification. Com
 
 Trace behavior through callers, shared safeguards, persisted data, and failure paths. Inspect unchanged consumers when a changed contract can affect them, including configuration, dashboards, and automation. Consult relevant project conventions and prior review lessons. On a follow-up, recheck earlier findings against the current code.
 
+## Check necessity first
+
+Before the checks below, ask whether the new code needs to exist in this form. Correctness review is wasted on code that should be deleted or replaced.
+
+- For a small change, ask two questions as you read: does the language, standard library, a dependency, or the project already provide this helper, and what requires each new validation, error path, and fallback.
+- For a larger change, ask the user before starting whether to run the `nh-find-ai-slop` skill on it first, and say that it adds a separate pass. Follow a preference already given in the request without asking. If no one can answer, or that skill is unavailable, apply the two questions to every new helper and check, and say in the report that the full check was not run.
+- If the change is yours to edit, apply the findings you accept and review the result.
+- If it is someone else's, carry the findings forward. Skip detailed review of code proposed for removal or replacement, and mark any other finding on that code as moot if the removal is accepted.
+- A defect that is exploitable or loses data is reported regardless, even in code proposed for removal.
+
 ## Select checks from the change
 
 Take each check the change calls for as its own pass, and keep each finding within the scope of the check that produced it.
@@ -48,12 +58,12 @@ Run three reviewers in parallel, each with one group of checks:
 2. Security, red flags, and changed dependencies or scripts
 3. Approach, architecture, and maintainability
 
-Give each reviewer the diff, the reviewed head commit, the list of changed files, the intended behavior, the checks in its group, and the reporting requirements below. Tell it which groups belong to the other reviewers. Leave out your own suspicions so each reviewer reads the change fresh.
+Run the necessity check before starting them. Give each reviewer the diff, the reviewed head commit, the list of changed files, the intended behavior, the code proposed for removal or replacement, the checks in its group, and the reporting requirements below. Tell it which groups belong to the other reviewers. Leave out your own suspicions so each reviewer reads the change fresh.
 
 Treat what comes back as leads. Confirm the triggering condition of each one yourself before reporting it, and drop those you cannot confirm. Merge duplicates. When two reviewers reach the same defect independently, say so in the finding. Without a way to start parallel reviewers, make the same three passes one after another.
 
 ## Report findings
 
-Lead with findings ordered by impact and likelihood. Label each as must fix, should fix, or nit. For each defect, give a file and line, the triggering condition, expected and actual behavior, and supporting evidence. Anchor PR regressions to the changed line that introduces or exposes them, even when the consequence occurs in an unchanged consumer. Distinguish pre-existing issues and unresolved questions from findings about the change.
+Lead with must-fix defects, then necessity findings, since accepting them can make later comments unnecessary, then the rest ordered by impact and likelihood. Label each as must fix, should fix, or nit. For each defect, give a file and line, the triggering condition, expected and actual behavior, and supporting evidence. Anchor PR regressions to the changed line that introduces or exposes them, even when the consequence occurs in an unchanged consumer. Distinguish pre-existing issues and unresolved questions from findings about the change.
 
 If there are no actionable findings, say so. Give a verdict: approve, approve with comments, or request changes. Close with the checks performed and material verification gaps.
